@@ -370,3 +370,18 @@ Archivos afectados:
 - `BITACORA.md`
 
 Decision tecnica: publicar el codigo fuente, documentacion, manifiestos y datos curados ligeros; mantener fuera del repositorio las dependencias locales, artefactos de build, logs y descargas completas de datos.
+
+### 19. Preparacion de acceso SSH para GitHub
+
+Se preparo el acceso SSH local para poder publicar el repositorio en GitHub cuando la cuenta autorice la llave.
+
+Como se logro: se genero una llave Ed25519 dedicada al proyecto en `C:\Users\Administrator\.ssh\id_ed25519_codex_inei` y se obtuvo su clave publica para agregarla en la pagina de SSH keys de GitHub. Tambien se agrego `.playwright-mcp/` a `.gitignore` porque fue una carpeta temporal generada por la prueba de navegador y no pertenece al repositorio.
+
+Archivos y rutas afectadas:
+
+- `C:\Users\Administrator\.ssh\id_ed25519_codex_inei`
+- `C:\Users\Administrator\.ssh\id_ed25519_codex_inei.pub`
+- `.gitignore`
+- `BITACORA.md`
+
+Decision tecnica: usar una llave SSH especifica para este proyecto y mantener fuera de Git los artefactos temporales del navegador automatizado.
