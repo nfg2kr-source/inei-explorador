@@ -416,3 +416,18 @@ Archivos y rutas afectadas:
 - `BITACORA.md`
 
 Decision tecnica: publicar la rama `main` directamente porque era el commit inicial del proyecto y el repositorio remoto estaba vacio. Se mantuvieron fuera del repo las descargas completas, dependencias locales, logs y artefactos temporales.
+
+### 22. Diagnostico de error al crear Cloud Task
+
+Se reviso el repositorio local por el error de Codex Desktop al intentar crear una tarea cloud: `failed to compute git diff to remote for cwd: "F:/ultback/Rec3/Inei"`.
+
+Como se logro: se verifico que `main` rastrea correctamente `origin/main`, que `git fetch origin`, `git diff origin/main...HEAD`, `git diff origin/HEAD...HEAD` y `git ls-remote origin main` funcionan. La falla probable se encontro al probar SSH por defecto: `ssh -T git@github.com` devolvia `Permission denied (publickey)` porque la llave dedicada solo estaba configurada dentro de `.git/config` mediante `core.sshCommand`. Algunas herramientas externas al flujo normal de Git pueden ignorar esa configuracion local al calcular el diff remoto.
+
+Correccion aplicada: se creo `C:\Users\Administrator\.ssh\config` para asociar `github.com` con la llave `C:\Users\Administrator\.ssh\id_ed25519_codex_inei`. Despues de eso, `ssh -T git@github.com` autentico como `nfg2kr-source`, `git -c core.sshCommand=ssh ls-remote --heads origin main` funciono, y el conector de GitHub mostro el repositorio `nfg2kr-source/inei-explorador` con permisos de administracion y push.
+
+Archivos y rutas afectadas:
+
+- `C:\Users\Administrator\.ssh\config`
+- `BITACORA.md`
+
+Decision tecnica: dejar la llave en la configuracion SSH global del usuario para que Codex Desktop y otras herramientas puedan consultar el remoto GitHub sin depender de `core.sshCommand` local del repositorio.
