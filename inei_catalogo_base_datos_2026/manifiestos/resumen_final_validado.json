@@ -1,0 +1,42 @@
+﻿{
+    "total_urls_extraidas":  1778,
+    "archivos_descargados_en_disco":  1762,
+    "bytes_en_disco":  17661645131,
+    "gb_en_disco":  16.449,
+    "fallidos_confirmados_404":  16,
+    "recuperados_manual_https":  1,
+    "firmas_invalidas":  0,
+    "por_categoria":  [
+                          {
+                              "Category":  "datos/CSV",
+                              "Count":  256,
+                              "GB":  1.242
+                          },
+                          {
+                              "Category":  "datos/DBF",
+                              "Count":  280,
+                              "GB":  1.182
+                          },
+                          {
+                              "Category":  "datos/SPSS",
+                              "Count":  523,
+                              "GB":  2.855
+                          },
+                          {
+                              "Category":  "datos/STATA",
+                              "Count":  249,
+                              "GB":  9.95
+                          },
+                          {
+                              "Category":  "documentos/DocumentosZIP",
+                              "Count":  453,
+                              "GB":  1.22
+                          },
+                          {
+                              "Category":  "documentos/PDF",
+                              "Count":  1,
+                              "GB":  0
+                          }
+                      ],
+    "fecha_validacion":  "2026-05-11T02:25:51"
+}

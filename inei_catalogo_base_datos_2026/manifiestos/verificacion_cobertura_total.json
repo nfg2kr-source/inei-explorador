@@ -1,0 +1,88 @@
+﻿{
+    "scope":  "Archivos descargables enlazados desde la pagina gob.pe y el catalogo interactivo INEI Base de Datos 2026",
+    "page_url":  "https://www.gob.pe/institucion/inei/informes-publicaciones/2727403-catalogo-de-base-de-datos-2026",
+    "interactive_catalog_url":  "https://www.inei.gob.pe/media/difusion/apps/#p=1",
+    "microdatos_file_urls":  1778,
+    "direct_embedded_file_urls":  100,
+    "total_unique_file_urls_detected":  1878,
+    "downloaded_files":  1862,
+    "unavailable_404":  16,
+    "invalid_file_signatures":  0,
+    "bytes_downloaded":  18328455018,
+    "gb_downloaded":  17.07,
+    "by_category":  [
+                        {
+                            "Category":  "datos/CSV",
+                            "Count":  256,
+                            "Bytes":  1333540749,
+                            "GB":  1.242
+                        },
+                        {
+                            "Category":  "datos/DBF",
+                            "Count":  280,
+                            "Bytes":  1268788885,
+                            "GB":  1.182
+                        },
+                        {
+                            "Category":  "datos/SPSS",
+                            "Count":  523,
+                            "Bytes":  3065125988,
+                            "GB":  2.855
+                        },
+                        {
+                            "Category":  "datos/STATA",
+                            "Count":  249,
+                            "Bytes":  10683586160,
+                            "GB":  9.95
+                        },
+                        {
+                            "Category":  "documentos/DocumentosZIP",
+                            "Count":  453,
+                            "Bytes":  1310121164,
+                            "GB":  1.22
+                        },
+                        {
+                            "Category":  "documentos/Excel",
+                            "Count":  2,
+                            "Bytes":  2096780,
+                            "GB":  0.002
+                        },
+                        {
+                            "Category":  "documentos/PDF",
+                            "Count":  34,
+                            "Bytes":  414227124,
+                            "GB":  0.386
+                        },
+                        {
+                            "Category":  "documentos/RAR",
+                            "Count":  1,
+                            "Bytes":  37151967,
+                            "GB":  0.035
+                        },
+                        {
+                            "Category":  "documentos/ZIP",
+                            "Count":  8,
+                            "Bytes":  141865251,
+                            "GB":  0.132
+                        },
+                        {
+                            "Category":  "otros/DOCUMENTOSMETODOLOGICOS",
+                            "Count":  11,
+                            "Bytes":  49414173,
+                            "GB":  0.046
+                        },
+                        {
+                            "Category":  "otros/FICHATECNICA",
+                            "Count":  45,
+                            "Bytes":  22536777,
+                            "GB":  0.021
+                        }
+                    ],
+    "notes":  [
+                  "Los 16 faltantes son enlaces DocumentosZIP publicados por el catalogo que devuelven HTTP 404 en proyectos.inei.gob.pe.",
+                  "Dos enlaces antiguos http://iinei.inei.gob.pe se recuperaron usando el equivalente HTTPS/proyectos.inei.gob.pe.",
+                  "No se descargaron portales interactivos externos sin descarga finita evidente, redes sociales, mailto, ni paginas de consulta como SIRTOD/REDATAM/datosabiertos."
+              ],
+    "generated_at":  "2026-05-11T02:30:18",
+    "interactive_or_external_links_not_finite_downloads":  32
+}

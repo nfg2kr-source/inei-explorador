@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.venv/
+.tmp_pydeps/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+*.log
+logs/
+
+# Data descargada: mantener local o publicar como snapshot externo.
+inei_catalogo_base_datos_2026/descargas/

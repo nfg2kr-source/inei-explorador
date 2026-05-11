@@ -1,0 +1,694 @@
+﻿
+
+<script LANGUAGE="JavaScript">
+	var jscontador = 0;
+	function Cuentame()
+		{
+		document.frmPedido.txtOpcion.value = "" ;
+		count = document.frmPedido.txtContador.value ;
+		for (i=1; i<=count; i++)
+			{
+			campo = eval('document.frmPedido.check' + i + '.checked');
+			valor = eval('document.frmPedido.check' + i + '.value');
+			if (campo)
+				{
+				document.frmPedido.txtOpcion.value = document.frmPedido.txtOpcion.value + valor ;
+				jscontador = jscontador + 1
+				if (jscontador == 1)
+					{
+					document.frmConsultaEncuesta.wAno.value = eval('document.frmPedido.CampoAno' + i + '.value');
+					document.frmConsultaEncuesta.wPer.value = eval('document.frmPedido.CampoPer' + i + '.value');
+					}
+				}
+			}
+		}
+	function Pedido()
+		{
+		jscontador = 0;
+		Cuentame();
+		if (document.frmPedido.txtOpcion.value == "")
+			{
+			alert("Para utilizar esta opción seleccione al menos dos módulos!")
+			jscontador = 0;
+			return;
+			}
+		if (jscontador == 1)
+			{
+			alert("Para utilizar esta opción seleccione al menos dos módulos!\nSi lo que desea es descargar un Módulo presione el botón DESCARGAR")
+			jscontador = 0;
+			return;
+			}
+		cadena = "ConfirmaPedido.asp?txtOpcion=" + document.frmPedido.txtOpcion.value + "&CU=25077&Num=" + jscontador;
+		VP = window.open (cadena,"Pedido","directories=0,location=0,menubar=0,resizable=0,scrollbars=1,status=1,toolbar=0,height=400,width=600,top=120,left=10");
+		VP.focus();
+		jscontador = 0;
+		}
+	function Descarga()
+		{
+		Cuentame();
+		if (document.frmPedido.txtOpcion.value != "" && jscontador == 1)
+			{
+			XE=document.frmPedido.txtOpcion.value.length;
+			if (XE == 8)
+				{
+				CE = document.frmPedido.txtOpcion.value.substring(1,4) ;
+				MO = document.frmPedido.txtOpcion.value.substring(1,7) ;
+				}
+			else
+				{
+				CE = document.frmPedido.txtOpcion.value.substring(1,3) ;
+				MO = document.frmPedido.txtOpcion.value.substring(1,6) ;
+				}	
+			AN = document.frmConsultaEncuesta.wAno.value ;
+			PE = document.frmConsultaEncuesta.wPer.value ;
+
+			cadena = "Conf_Descarga.asp?CU=25077&CE="+ CE + "&AN="+ AN + "&PE=" + PE + "&MO="+ MO;
+			ret = window.open (cadena,"Descarga","directories=0,location=0,menubar=0,resizable=0,scrollbars=0,status=1,toolbar=0,height=280,width=540,top=120,left=10");
+			ret.focus();
+			jscontador = 0;
+			}
+		else
+			{
+			if (jscontador == 0)
+				alert("Para realizar la Descarga seleccione un Módulo.");
+			if (jscontador > 1)
+				alert("Solo se puede descargar un módulo a la vez.\nPara descargar los módulos automáticamente seleccione uno a uno y presione DESCARGAR");
+			jscontador = 0;
+			document.frmConsultaEncuesta.wAno.value = "";
+			document.frmConsultaEncuesta.wPer.value = "";
+			return;
+			}
+		}
+
+	function VerPreguntas(CE,MO,TitE,TitM)
+		{
+			cadena = "Detalle_Encuesta.asp?CU=25077&CodEncuesta="+ CE + "&CodModulo="+ MO +"&NombreEncuesta=" + TitE + "&NombreModulo="+ TitM ;
+			VP = window.open (cadena,"Ficha_Tecnica","directories=0,location=0,menubar=0,resizable=0,scrollbars=1,status=1,toolbar=0,height=400,width=600,top=120,left=10");
+			VP.focus();
+		}
+	function VerFicha(CE,MO,TitE,TitM)
+		{
+		cadena = "VerificaFicha.asp?CE="+ CE + "&MO=" + MO;	
+		VF = window.open (cadena,"Ficha_Tecnica","directories=0,location=0,menubar=0,resizable=0,scrollbars=1,status=1,toolbar=0,height=400,width=600,top=120,left=10");
+		VF.focus();
+		}
+
+	function MarcarTodo()
+		{
+		count = document.frmPedido.txtContador.value ;
+		if (document.frmPedido.AllCheck.checked)
+			{
+			for (i=1; i<=count; i++)
+				{
+				eval('document.frmPedido.check' + i + '.checked = "checked"');
+				}
+			}
+		else
+			{
+			for (i=1; i<=count; i++)
+				{
+				eval('document.frmPedido.check' + i + '.checked = ""');
+				}
+			}
+		}
+
+	function Retornar()
+		{
+		location.href = "index.htm";
+		}
+
+	function Redirecciona(donde)
+		{
+		if (donde == "1")
+			{
+			document.frmRetorna.action = "frameEncuesta.asp";
+			document.frmRetorna.submit();
+			}
+		else if (donde == "2")
+			{
+			document.frmRetorna.action = "Consulta_por_Encuesta.asp" ;
+			document.frmRetorna.submit();
+			}
+		else if (donde == "3")
+			{
+			document.frmRetorna.action = "Consulta_por_Descriptor.asp" ;
+			document.frmRetorna.submit();
+			}
+		else if (donde == "4")
+			{
+			document.frmRetorna.action = "mantenimiento/mantenimiento.asp" ;
+			document.frmRetorna.submit();
+			}
+		else if (donde == "5")
+			{
+			cadena = "Ayuda_Consulta.htm";
+			VAyuda = window.open(cadena,"Ventana_Ayuda","directories=0; statusbar=0; width=380px; height=330px; top=150; left=210")
+			VAyuda.focus();
+			}
+		else if (donde == "6")
+			{
+			document.frmRetorna.action = "Consulta_por_Documentos.asp" ;
+			document.frmRetorna.submit();
+			}
+		}
+	function Refresca(opc)
+		{
+		if (opc == "3")
+			{
+			document.frmConsultaEncuesta.cmbAnno.selectedIndex = -1 ;
+			document.frmConsultaEncuesta.cmbTrimestre.selectedIndex = -1 ;
+			}
+		if (opc == "1")
+			{
+			document.frmConsultaEncuesta.cmbTrimestre.selectedIndex = -1 ;
+			}
+		document.frmConsultaEncuesta.wAccion.value = "Combos";
+		document.frmConsultaEncuesta.submit();
+		}
+
+	function MuestraEncuesta()
+		{
+		dato1 = document.frmConsultaEncuesta.cmbEncuesta[document.frmConsultaEncuesta.cmbEncuesta.selectedIndex].value ;
+		dato2 = document.frmConsultaEncuesta.cmbAnno[document.frmConsultaEncuesta.cmbAnno.selectedIndex].value ;
+		dato3 = document.frmConsultaEncuesta.cmbTrimestre[document.frmConsultaEncuesta.cmbTrimestre.selectedIndex].value ;
+		if (dato1 == "" && dato2 == "" && dato3 == "")
+			{
+			alert("Seleccione una Encuesta!");
+			document.frmConsultaEncuesta.cmbEncuesta.focus();
+			return;
+			}
+		else
+			{
+			document.frmConsultaEncuesta.wTitulo.value= dato1 ;
+			document.frmConsultaEncuesta.wAno.value	= dato2 ;
+			document.frmConsultaEncuesta.wPer.value	= dato3 ;
+			document.frmConsultaEncuesta.wAccion.value= "BuscarAdv";
+			document.frmConsultaEncuesta.submit();
+			}
+		}
+	function objetoAjax()
+		{
+		var xmlhttp=false;
+		try {
+			xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
+			} catch (e) 
+				{
+				try 
+					{
+					xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+				} catch (E) 
+				{
+				xmlhttp = false;
+				}
+			}
+		if (!xmlhttp && typeof XMLHttpRequest!='undefined') 
+			xmlhttp = new XMLHttpRequest();
+		return xmlhttp;
+		}
+	
+	function cambiaEnc0()	{		
+		
+		var _sel = document.frmConsultaEncuesta.cmbEncuesta0;		
+		var _text= _sel.options[_sel.selectedIndex].text;
+		
+		//console.log(_text);		
+
+   		_cmbEncuesta	= document.frmConsultaEncuesta.cmbEncuesta0.value;
+		_cmbEncuesta0	= document.frmConsultaEncuesta.cmbEncuesta0.value;
+		
+		// GA antiguo
+		ga('send', 'event', 'MICRODATOS', 'ComboEncuesta' ,_text);
+
+		dataLayer.push(['_trackPageview', window.location.href+_cmbEncuesta+'encuesta']);
+
+		
+		if(_cmbEncuesta.substring(0,5).toUpperCase()=="CENSO" || _cmbEncuesta.substring(0,4)=="MAPA" ) {	
+	   	document.getElementById('Titulo').innerHTML = "Departamento:&nbsp;"
+	  
+	  }	else if (_cmbEncuesta.substring(0,5).toUpperCase()=="PLANO") {	
+	   		document.getElementById('Titulo').innerHTML = "Estratificación:&nbsp;"
+	  
+	  } else
+	   		document.getElementById('Titulo').innerHTML = "Período:&nbsp;"
+	
+		if 	(			document.frmConsultaEncuesta.cmbEncuesta0.value=="1" 
+					|| 	document.frmConsultaEncuesta.cmbEncuesta0.value=="2" 
+					|| 	document.frmConsultaEncuesta.cmbEncuesta0.value=="3" 					
+				) {
+			if(document.frmConsultaEncuesta.cmbEncuesta0.value=="1") {
+				ENAHOA.style.display='';
+				ENAHON.style.display='none';
+				EPE.style.display='none';	
+				document.frmConsultaEncuesta.cmbEncuesta.value=''
+				document.frmConsultaEncuesta.cmbEncuestaA.focus()
+			}
+			
+			if(document.frmConsultaEncuesta.cmbEncuesta0.value=="2") {
+				ENAHON.style.display='';
+				ENAHOA.style.display='none';
+				EPE.style.display='none';	
+				document.frmConsultaEncuesta.cmbEncuesta.value=''
+				document.frmConsultaEncuesta.cmbEncuestaN.focus()
+			}
+
+			if(document.frmConsultaEncuesta.cmbEncuesta0.value=="3") {
+				EPE.style.display='';		
+				ENAHON.style.display='none';
+				ENAHOA.style.display='none';		
+				document.frmConsultaEncuesta.cmbEncuesta.value=''
+				document.frmConsultaEncuesta.cmbEncuesta_EPE.focus()
+			}			
+		
+		} else {
+				document.frmConsultaEncuesta.cmbEncuesta.value=_cmbEncuesta
+				ENAHOA.style.display='none';
+				ENAHON.style.display='none';
+				EPE.style.display='none';				
+
+				http=objetoAjax();
+	    	http.open("POST", "CambiaEnc.asp", true);
+	    	http.onreadystatechange=function() {
+					if (http.readyState == 1) {
+						document.getElementById('divAnio').innerHTML = "<img src=images/cargando4.gif>";
+					}
+					if (http.readyState == 4) {
+						results = http.responseText;
+						document.getElementById('divAnio').innerHTML = results;
+						document.getElementById('divDetalle').innerHTML = '';
+						document.getElementById('divPeriodo').innerHTML = '<SELECT NAME=NOMBRE><OPTION>-</OPTION></SELECT>';
+					}
+				}
+				http.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+				http.send("bandera=1" + "&_cmbEncuesta="+escape(_cmbEncuesta));
+		}
+	}
+
+	function cambiaEncA(v)
+		{
+	    _cmbEncuesta	= v;
+		_cmbEncuesta0   = document.frmConsultaEncuesta.cmbEncuesta0.value;
+		document.frmConsultaEncuesta.cmbEncuesta.value=_cmbEncuesta;
+		http=objetoAjax();
+		http.open("POST", "CambiaEnc.asp", true);
+		http.onreadystatechange=function() 
+			{
+			if (http.readyState == 1){
+				document.getElementById('divAnio').innerHTML = "<img src=images/cargando4.gif>";
+			}
+			if (http.readyState == 4){
+				results = http.responseText;
+				document.getElementById('divAnio').innerHTML = results;
+				document.getElementById('divDetalle').innerHTML = '';
+				document.getElementById('divPeriodo').innerHTML = '<SELECT NAME=NOMBRE><OPTION>-</OPTION></SELECT>';
+				}
+			}
+		http.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+		http.send("bandera=1" + "&_cmbEncuesta="+escape(_cmbEncuesta) + "&_cmbEncuesta0="+escape(_cmbEncuesta0));
+		}
+	function cambiaAnio()
+		{
+	    _cmbEncuesta	= document.frmConsultaEncuesta.cmbEncuesta.value;
+	    _cmbAnno		= document.frmConsultaEncuesta.cmbAnno.value;
+	    _cmbEncuesta0   = document.frmConsultaEncuesta.cmbEncuesta0.value;
+		http=objetoAjax();
+	    http.open("POST", "CambiaAnio.asp", true);
+	    http.onreadystatechange=function()
+			{
+			if (http.readyState == 1)
+				{
+				document.getElementById('divPeriodo').innerHTML = "<img src=images/cargando4.gif>";
+				}
+			if (http.readyState == 4)
+				{
+	            results = http.responseText;
+	            document.getElementById('divPeriodo').innerHTML = results;
+	            document.getElementById('divDetalle').innerHTML = '';
+				}
+			}
+	    http.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+	    http.send("bandera=1" + "&_cmbEncuesta="+escape(_cmbEncuesta) + "&_cmbAnno="+escape(_cmbAnno) + "&_cmbEncuesta0="+escape(_cmbEncuesta0));
+		}
+	function cambiaPeriodo()
+		{
+	    _cmbEncuesta	= document.frmConsultaEncuesta.cmbEncuesta.value;
+	    _cmbAnno		= document.frmConsultaEncuesta.cmbAnno.value;
+	    _cmbTrimestre		= document.frmConsultaEncuesta.cmbTrimestre.value;
+	    http=objetoAjax();
+	    http.open("POST", "cambiaPeriodo.asp", true);
+	    http.onreadystatechange=function()
+	    {
+	       if (http.readyState == 1){
+	          document.getElementById('divDetalle').innerHTML = "<img src=images/cargando4.gif>";
+	       }
+	       if (http.readyState == 4){
+	            results = http.responseText;
+	            document.getElementById('divDetalle').innerHTML = results;
+	       }
+
+	    }
+	    http.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+	    http.send("bandera=1" + "&_cmbEncuesta="+escape(_cmbEncuesta) + "&_cmbAnno="+escape(_cmbAnno) + "&_cmbTrimestre="+escape(_cmbTrimestre));
+	 
+	}
+
+</script>
+
+<SCRIPT LANGUAGE="JavaScript1.2">
+	if (document.layers) 
+		document.captureEvents(Event.KEYPRESS); 
+
+	function netscapeKeyPress(e) {
+	     if (e.which == 13)
+	     { 
+	     Buscar('1');
+	     return;
+	      }
+	}
+
+	function microsoftKeyPress() {
+		if (event.keyCode == 13)
+		{
+		Buscar('1');
+		return;
+		}
+	}
+
+	if (navigator.appName == 'Netscape') {
+	    window.captureEvents(Event.KEYPRESS);
+	    window.onKeyPress = netscapeKeyPress;
+	}
+</SCRIPT>
+
+
+<div id="Formulario">
+<form name="frmConsultaEncuesta" method="post" action="Consulta_por_Encuesta.asp" onSubmit="return false" onkeypress="JavaScript:microsoftKeyPress();">
+	<!-- VARIABLES DE APOYO -->
+
+	<input type="hidden" value="" name="CodEncuesta">
+	<input type="hidden" name="wAccion" value="">
+	<input type="hidden" name="CU" value="25077">
+	<input type="hidden" name="wAno" value="">
+	<input type="hidden" name="wPer" value="">
+	<input type="hidden" name="wTitulo" value="">
+	
+	<div style="padding-left: 25px;">
+		<FONT style="color:  #f59538; font:15px 'Lucida Sans', Arial, Helvetica, sans-serif;">
+			CONSULTA POR ENCUESTA
+		</FONT>
+	</div>
+	<br>
+	<div style="padding-left: 25px;">
+		<img src="Images/barra-horizontal.jpg">
+	</div>
+	<br>
+	<div style="padding-left: 27px;">
+		<p align="justify">
+			<font style="font:10px 'Lucida Sans', Arial, Helvetica, sans-serif; font-weight: bold;">
+				Sírvase seleccionar Encuesta, Año y Periodo y a continuación se mostrarán  todas los Módulos de la Encuesta Seleccionada. Luego proceda a descargar el módulo de su interes.
+			</font>
+		</p>
+	</div>
+	<br>
+	<div >
+		<div>
+			<font style="font:10px 'Lucida Sans', Arial, Helvetica, sans-serif; font-weight: bold;">
+				ENCUESTA
+			</font>
+			<select size="1" name="cmbEncuesta0" id="cmbEncuesta0ID" class="CampoForm" onchange="cambiaEnc0()">
+	        <option value="" >(Elija una Encuesta)</option>
+			<option value="1" >ENAHO Metodología ANTERIOR</option>
+			<option value="2" >ENAHO Metodología ACTUALIZADA</option>
+			<option value="3" >ENCUESTA PERMANENTE DE EMPLEO NACIONAL - EPEN</option>
+						    
+	          <option value="CENSO DE INFRAESTRUCTURA EDUCATIVA" >CENSO DE INFRAESTRUCTURA EDUCATIVA
+	          </option>
+	        			    
+	          <option value="CENSO NACIONAL AGROPECUARIO - CENAGRO" >CENSO NACIONAL AGROPECUARIO - CENAGRO
+	          </option>
+	        			    
+	          <option value="Censo Nacional Agropecuario - CENAGRO - Hojas de Información Complementaria" >CENSO NACIONAL AGROPECUARIO - CENAGRO - HOJAS DE INFORMACIÓN COMPLEMENTARIA
+	          </option>
+	        			    
+	          <option value="CENSO NACIONAL DE COMISARIAS" >CENSO NACIONAL DE COMISARIAS
+	          </option>
+	        			    
+	          <option value="Censo Nacional de Mercados de Abastos - CENAMA" >CENSO NACIONAL DE MERCADOS DE ABASTOS - CENAMA
+	          </option>
+	        			    
+	          <option value="Censo Nacional de Población Penitenciaria - 2016" >CENSO NACIONAL DE POBLACIÓN PENITENCIARIA - 2016
+	          </option>
+	        			    
+	          <option value="DIRECTORIO NACIONAL DE MUNICIPALIDADES DE CENTROS POBLADOS - RENAMU" >DIRECTORIO NACIONAL DE MUNICIPALIDADES DE CENTROS POBLADOS - RENAMU
+	          </option>
+	        			    
+	          <option value="ENAPROM- Encuesta Nacional de Ingresos y Gastos  " >ENAPROM- ENCUESTA NACIONAL DE INGRESOS Y GASTOS  
+	          </option>
+	        			    
+	          <option value="ENCUESTA - HABILIDADES AL TRABAJO EN EL PERÚ" >ENCUESTA - HABILIDADES AL TRABAJO EN EL PERÚ
+	          </option>
+	        			    
+	          <option value="ENCUESTA A ESTABLECIMIENTOS DE SALUD CON FUNCIONES OBSTÉTRICAS Y NEONATALES" >ENCUESTA A ESTABLECIMIENTOS DE SALUD CON FUNCIONES OBSTÉTRICAS Y NEONATALES
+	          </option>
+	        			    
+	          <option value="Encuesta a Establecimientos de Salud en control de crecimiento en menores de 36 meses (ENCRED II-1)" >ENCUESTA A ESTABLECIMIENTOS DE SALUD EN CONTROL DE CRECIMIENTO EN MENORES DE 36 MESES (ENCRED II-1)
+	          </option>
+	        			    
+	          <option value="Encuesta a Establecimientos de Salud en control de crecimiento en menores de 36 meses (ENCRED II-2)" >ENCUESTA A ESTABLECIMIENTOS DE SALUD EN CONTROL DE CRECIMIENTO EN MENORES DE 36 MESES (ENCRED II-2)
+	          </option>
+	        			    
+	          <option value="Encuesta a Establecimientos de Salud en el control de crecimiento en menores de un año (ENCRED I-1)" >ENCUESTA A ESTABLECIMIENTOS DE SALUD EN EL CONTROL DE CRECIMIENTO EN MENORES DE UN AÑO (ENCRED I-1)
+	          </option>
+	        			    
+	          <option value="Encuesta a Establecimientos de Salud en el control de crecimiento en menores de un año (ENCRED I-2)" >ENCUESTA A ESTABLECIMIENTOS DE SALUD EN EL CONTROL DE CRECIMIENTO EN MENORES DE UN AÑO (ENCRED I-2)
+	          </option>
+	        			    
+	          <option value="Encuesta a Establecimientos de Salud en el control de crecimiento en menores de un año (ENCRED I-3)" >ENCUESTA A ESTABLECIMIENTOS DE SALUD EN EL CONTROL DE CRECIMIENTO EN MENORES DE UN AÑO (ENCRED I-3)
+	          </option>
+	        			    
+	          <option value="Encuesta de Micro y Pequeña Empresa  - EMYPE" >ENCUESTA DE MICRO Y PEQUEÑA EMPRESA  - EMYPE
+	          </option>
+	        			    
+	          <option value="ENCUESTA DE OPINIÓN SOBRE EL IMPACTO DEL COVID-19 EN LAS EMPRESAS" >ENCUESTA DE OPINIÓN SOBRE EL IMPACTO DEL COVID-19 EN LAS EMPRESAS
+	          </option>
+	        			    
+	          <option value="ENCUESTA DE PREVALENCIA Y RIESGO DE TRANSMISIÓN DE TUBERCULOSIS (TBC)" >ENCUESTA DE PREVALENCIA Y RIESGO DE TRANSMISIÓN DE TUBERCULOSIS (TBC)
+	          </option>
+	        			    
+	          <option value="Encuesta Demográfica y de Salud Familiar - ENDES" >ENCUESTA DEMOGRÁFICA Y DE SALUD FAMILIAR - ENDES
+	          </option>
+	        			    
+	          <option value="ENCUESTA DIRIGIDA A LA POBLACIÓN VENEZOLANA QUE RESIDE EN EL PAÍS - ENPOVE" >ENCUESTA DIRIGIDA A LA POBLACIÓN VENEZOLANA QUE RESIDE EN EL PAÍS - ENPOVE
+	          </option>
+	        			    
+	          <option value="ENCUESTA ECONÓMICA ANUAL - EEA" >ENCUESTA ECONÓMICA ANUAL - EEA
+	          </option>
+	        			    
+	          <option value="ENCUESTA NACIONAL A EGRESADOS UNIVERSITARIOS Y UNIVERSIDADES" >ENCUESTA NACIONAL A EGRESADOS UNIVERSITARIOS Y UNIVERSIDADES
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional a Instituciones Educativas" >ENCUESTA NACIONAL A INSTITUCIONES EDUCATIVAS
+	          </option>
+	        			    
+	          <option value="ENCUESTA NACIONAL AGROPECUARIA" >ENCUESTA NACIONAL AGROPECUARIA
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional Continua - ENCO" >ENCUESTA NACIONAL CONTINUA - ENCO
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Empresas" >ENCUESTA NACIONAL DE EMPRESAS
+	          </option>
+	        			    
+	          <option value="ENCUESTA NACIONAL DE HOGARES - MODULO MEDICIONES ANTROPOMÉTRICAS (CENAN)" >ENCUESTA NACIONAL DE HOGARES - MODULO MEDICIONES ANTROPOMÉTRICAS (CENAN)
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Hogares dirigida a la Población Venezolana" >ENCUESTA NACIONAL DE HOGARES DIRIGIDA A LA POBLACIÓN VENEZOLANA
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Innovación en la Industria Manufacturera" >ENCUESTA NACIONAL DE INNOVACIÓN EN LA INDUSTRIA MANUFACTURERA
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Lectura - ENL" >ENCUESTA NACIONAL DE LECTURA - ENL
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Presupuestos Familiares 2008 - 2009 (ENAPREF)" >ENCUESTA NACIONAL DE PRESUPUESTOS FAMILIARES 2008 - 2009 (ENAPREF)
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Presupuestos Familiares 2019 - 2020 (ENAPREF)" >ENCUESTA NACIONAL DE PRESUPUESTOS FAMILIARES 2019 - 2020 (ENAPREF)
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Programas Presupuestales - ENAPRES" >ENCUESTA NACIONAL DE PROGRAMAS PRESUPUESTALES - ENAPRES
+	          </option>
+	        			    
+	          <option value="ENCUESTA NACIONAL DE SATISFACCIÓN DE USUARIOS EN SALUD  ENSUSALUD" >ENCUESTA NACIONAL DE SATISFACCIÓN DE USUARIOS EN SALUD  ENSUSALUD
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional de Uso del Tiempo - ENUT" >ENCUESTA NACIONAL DE USO DEL TIEMPO - ENUT
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional Especializada de Trabajo Infantil- ETI" >ENCUESTA NACIONAL ESPECIALIZADA DE TRABAJO INFANTIL- ETI
+	          </option>
+	        			    
+	          <option value="ENCUESTA NACIONAL ESPECIALIZADA SOBRE DISCAPACIDAD - ENEDIS" >ENCUESTA NACIONAL ESPECIALIZADA SOBRE DISCAPACIDAD - ENEDIS
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional Especializada sobre Victimización" >ENCUESTA NACIONAL ESPECIALIZADA SOBRE VICTIMIZACIÓN
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional Especializada sobre Victimización a Empresas" >ENCUESTA NACIONAL ESPECIALIZADA SOBRE VICTIMIZACIÓN A EMPRESAS
+	          </option>
+	        			    
+	          <option value="Encuesta Nacional Sobre Relaciones Sociales - ENARES" >ENCUESTA NACIONAL SOBRE RELACIONES SOCIALES - ENARES
+	          </option>
+	        			    
+	          <option value="Encuesta para Medir la Composición Nutricional de los Principales Alimentos Consumidos" >ENCUESTA PARA MEDIR LA COMPOSICIÓN NUTRICIONAL DE LOS PRINCIPALES ALIMENTOS CONSUMIDOS
+	          </option>
+	        			    
+	          <option value="Encuesta Provincial a Hogares Rurales" >ENCUESTA PROVINCIAL A HOGARES RURALES
+	          </option>
+	        			    
+	          <option value="Estadísticas Vitales - Nacimientos" >ESTADÍSTICAS VITALES - NACIMIENTOS
+	          </option>
+	        			    
+	          <option value="II Censo Nacional Universitario" >II CENSO NACIONAL UNIVERSITARIO
+	          </option>
+	        			    
+	          <option value="MAPA DE POBREZA" >MAPA DE POBREZA
+	          </option>
+	        			    
+	          <option value="POBREZA MULTIDIMENSIONAL" >POBREZA MULTIDIMENSIONAL
+	          </option>
+	        			    
+	          <option value="Primera Encuesta Virtual para Personas LGBTI en el Perú" >PRIMERA ENCUESTA VIRTUAL PARA PERSONAS LGBTI EN EL PERÚ
+	          </option>
+	        			    
+	          <option value="REGISTRO NACIONAL DE DENUNCIAS DE DELITOS Y FALTAS" >REGISTRO NACIONAL DE DENUNCIAS DE DELITOS Y FALTAS
+	          </option>
+	        			    
+	          <option value="Registro Nacional de Municipalidades - RENAMU" >REGISTRO NACIONAL DE MUNICIPALIDADES - RENAMU
+	          </option>
+	        			    
+	          <option value="V Censo Nacional Económico - VCENEC" >V CENSO NACIONAL ECONÓMICO - VCENEC
+	          </option>
+	        			    
+	          <option value="VULNERABILIDAD ECONÓMICA A LA POBREZA MONETARIA" >VULNERABILIDAD ECONÓMICA A LA POBREZA MONETARIA
+	          </option>
+	        
+	        </select>
+		</div>
+	</div>
+	<div style="display: table; padding-left: 27px;">
+		<div id="ENAHOA" name="ENAHOA" style="display: none; padding-left: 73px;">
+			<select name="cmbEncuestaA" class="CampoForm"  onchange="cambiaEncA(this.value)">
+				<option value="">(Elija una Encuesta)</option>
+				
+				<option value="Condiciones de vida y pobreza  - ENAHO PANEL" >Condiciones de vida y pobreza  - ENAHO PANEL	</option>
+				
+				<option value="Condiciones de Vida y Pobreza - ENAHO" >Condiciones de Vida y Pobreza - ENAHO	</option>
+				
+				<option value="Educacion, Salud, Aspectos Demograficos, Empleo e Ingresos - ENAHO" >Educacion, Salud, Aspectos Demograficos, Empleo e Ingresos - ENAHO	</option>
+				
+				<option value="Educación, Salud, programas Sociales, Empleo e Ingresos - ENAHO" >Educación, Salud, programas Sociales, Empleo e Ingresos - ENAHO	</option>
+				
+				<option value="Empleo e Ingreso - ENAHO" >Empleo e Ingreso - ENAHO	</option>
+				
+				<option value="Empleo e Ingreso Urbano - ENAHO " >Empleo e Ingreso Urbano - ENAHO 	</option>
+				
+				<option value="Empleo e Ingreso, Programa Social y Victimizacion - ENAHO" >Empleo e Ingreso, Programa Social y Victimizacion - ENAHO	</option>
+				
+				<option value="Encuesta de Hogares sobre Victimizacion - ENAHO " >Encuesta de Hogares sobre Victimizacion - ENAHO 	</option>
+				
+				<option value="Encuesta Especializada de Niveles de Empleo - ENAHO" >Encuesta Especializada de Niveles de Empleo - ENAHO	</option>
+				
+				<option value="Vivienda, Empleo e Ingreso - ENAHO" >Vivienda, Empleo e Ingreso - ENAHO	</option>
+				
+			</select>
+		</div>
+		<div id="ENAHON" name="ENAHON" style="display:none; padding-left: 73px;">
+			<select name="cmbEncuestaN" class="CampoForm"  onchange="cambiaEncA(this.value)">
+				<option value="">(Elija una Encuesta)</option>
+				
+				<option value="Condiciones de Vida y Pobreza - ENAHO" >Condiciones de Vida y Pobreza - ENAHO
+				</option>
+				
+				<option value="Condiciones de vida y pobreza - ENAHO PANEL" >Condiciones de vida y pobreza - ENAHO PANEL
+				</option>
+				
+			</select>
+		</div>
+
+		<div id=EPE name=EPE style="display:none; padding-left: 73px;">
+			<select name="cmbEncuesta_EPE" class="CampoForm"  onchange="cambiaEncA(this.value)">
+				<option value="">(Elija una Encuesta)</option>
+					
+							<option value="EPE  LIMA METROPOLITANA Y CALLAO" >EPE  LIMA METROPOLITANA Y CALLAO</option>
+							
+							<option value="EPEN  CIUDADES" >EPEN  CIUDADES</option>
+							
+							<option value="EPEN  DEPARTAMENTOS" >EPEN  DEPARTAMENTOS</option>
+							
+							<option value="EPEN  LIMA METROPOLITANA Y CALLAO" >EPEN  LIMA METROPOLITANA Y CALLAO</option>
+							
+			</select>
+		</div>
+
+		
+		<input type="hidden" name="cmbEncuesta" id="cmbEncuesta" value="V Censo Nacional EconÃ³mico - VCENEC">
+		<div style="padding-left: 75px; padding-top: 10px; display: table;">
+			<div style="float: left; padding-top: 5px;">
+				<font style="font:10px 'Lucida Sans', Arial, Helvetica, sans-serif; font-weight: bold;">
+					AÑO
+				</font>
+			</div>
+			<div name="divAnio" id="divAnio" style="float: left; padding-left: 10px;">
+				<select size="1" name="cmbAnno" class="CampoForm" onchange="cambiaAnio()">
+				<option value="" >&lt;Elija un A&ntilde;o&gt;</option>
+				
+				</select>
+	        </div>
+	        <div style="float: left; padding-top: 5px; padding-left: 150px;">
+	        	<font id="Titulo" style="font:10px 'Lucida Sans', Arial, Helvetica, sans-serif; font-weight: bold;">
+	        		PERIODO
+	        	</font>
+	        </div>
+	        <div name="divPeriodo" id="divPeriodo" style="float: left; padding-left: 10px;">
+				<select size="1" name="cmbTrimestre" class="CampoForm" onchange="cambiaPeriodo()">
+				<option value="" >&lt;Elija un Per&iacuteodo&gt;</option>
+				
+				</select>
+	        </div>
+		</div>
+	</div>
+	<br><br>
+	<div name="divDetalle" id="divDetalle" style="padding-left: 27px;">
+		<form action="ConfirmaPedido.asp" name="frmPedido" Method=Post>
+			<input type="hidden" name="CU" value="25077">
+			<input type="hidden" name="IS" value="">
+			<input type="hidden" name="txtContador" value="-1">
+			<input type="Hidden" name="txtOpcion" value="">
+			
+		</form>
+	</div>
+</form>
+<form name="frmRetorna" method="post" action="Menu_Consultas.asp">
+	<input type="hidden" name="CU" value="25077">
+	
+</form>
+<!--<a href="intro.html">-->
+
+<link rel="stylesheet" type="text/css" href="css/select2.min.css">
+<script src="JS/jquery.min.js"></script>
+<script src="JS/select2.min.js"></script>
+<script>
+	$(function(){
+		$('#cmbEncuesta0ID').select2({
+			width:"92%"
+		});
+		})
+	
+</script>
+<br>
+
+<script language="JavaScript">
+	cambiaPeriodo();
+</script>
+

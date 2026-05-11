@@ -1,0 +1,53 @@
+{
+  "total_urls": 100,
+  "downloaded": 98,
+  "skipped_existing": 0,
+  "failed": 2,
+  "total_bytes": 662883346,
+  "total_gb": 0.617,
+  "by_category": {
+    "documentos/Excel": {
+      "files": 2,
+      "bytes": 2096780,
+      "failed": 0
+    },
+    "documentos/ZIP": {
+      "files": 8,
+      "bytes": 141865251,
+      "failed": 0
+    },
+    "documentos/PDF": {
+      "files": 33,
+      "bytes": 413744939,
+      "failed": 0
+    },
+    "otros/DOCUMENTOSMETODOLOGICOS": {
+      "files": 11,
+      "bytes": 46097732,
+      "failed": 1
+    },
+    "otros/FICHATECNICA": {
+      "files": 45,
+      "bytes": 21926677,
+      "failed": 1
+    },
+    "documentos/RAR": {
+      "files": 1,
+      "bytes": 37151967,
+      "failed": 0
+    }
+  },
+  "manifest": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\manifiestos\\descargas_directas_catalogo.jsonl",
+  "failures": [
+    {
+      "url": "http://iinei.inei.gob.pe/iinei/srienaho/Descarga/DocumentosMetodologicos/2012-102/Publicacion_2011_2012.pdf",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\otros\\DOCUMENTOSMETODOLOGICOS\\Publicacion_2011_2012.pdf",
+      "error": "connect ETIMEDOUT 200.123.3.61:80"
+    },
+    {
+      "url": "http://iinei.inei.gob.pe/iinei/srienaho/Descarga/FichaTecnica/611-Ficha.pdf",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\otros\\FICHATECNICA\\611-Ficha.pdf",
+      "error": "connect ETIMEDOUT 200.123.3.61:80"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+﻿[
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2018-150/1_Ficha_Tecnica.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/02_Diccionario_de_Datos.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/03_Imputaciones_para_el_Cuestionario_ENAHO_01.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/04_Imputaciones_para_el_Cuestionario_ENAHO_01A.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/05_Imputaciones_para_el_Modulo_Trabajador_Independiente.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/06_Imputaciones_para_el_Modulo_Productor_Agropecuario.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/08_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/09_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01A.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/10_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01B.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/11_Relaciones_Logicas_para_el_Cuestionario_ENAHO_02.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/12_Relaciones_Logicas_para_el_Cuestionario_ENAHO_04.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/14_Cuestionario_Enaho01A.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/13_Cuestionario_Enaho01.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/15_Cuestionario_Enaho01B.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/16_Cuestionario_Enaho02.zip",
+        "error":  "HTTP 404"
+    },
+    {
+        "url":  "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/17_Cuestionario_Enaho04.zip",
+        "error":  "HTTP 404"
+    }
+]

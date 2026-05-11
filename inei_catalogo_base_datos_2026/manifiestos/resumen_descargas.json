@@ -1,0 +1,128 @@
+{
+  "total_urls": 1778,
+  "downloaded": 1761,
+  "skipped_existing": 0,
+  "failed": 17,
+  "total_bytes": 17661162946,
+  "total_gb": 16.448,
+  "by_category": {
+    "datos/CSV": {
+      "files": 256,
+      "bytes": 1333540749,
+      "failed": 0
+    },
+    "datos/DBF": {
+      "files": 280,
+      "bytes": 1268788885,
+      "failed": 0
+    },
+    "documentos/DocumentosZIP": {
+      "files": 469,
+      "bytes": 1310121164,
+      "failed": 16
+    },
+    "datos/SPSS": {
+      "files": 523,
+      "bytes": 3065125988,
+      "failed": 0
+    },
+    "documentos/PDF": {
+      "files": 1,
+      "bytes": 0,
+      "failed": 1
+    },
+    "datos/STATA": {
+      "files": 249,
+      "bytes": 10683586160,
+      "failed": 0
+    }
+  },
+  "manifest": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\manifiestos\\descargas_archivos.jsonl",
+  "failures": [
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2018-150/1_Ficha_Tecnica.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\1_Ficha_Tecnica.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/02_Diccionario_de_Datos.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\02_Diccionario_de_Datos.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/03_Imputaciones_para_el_Cuestionario_ENAHO_01.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\03_Imputaciones_para_el_Cuestionario_ENAHO_01.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/04_Imputaciones_para_el_Cuestionario_ENAHO_01A.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\04_Imputaciones_para_el_Cuestionario_ENAHO_01A.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/05_Imputaciones_para_el_Modulo_Trabajador_Independiente.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\05_Imputaciones_para_el_Modulo_Trabajador_Independiente.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/06_Imputaciones_para_el_Modulo_Productor_Agropecuario.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\06_Imputaciones_para_el_Modulo_Productor_Agropecuario.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/08_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\08_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/09_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01A.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\09_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01A.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/10_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01B.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\10_Relaciones_Logicas_para_el_Cuestionario_ENAHO_01B.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/11_Relaciones_Logicas_para_el_Cuestionario_ENAHO_02.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\11_Relaciones_Logicas_para_el_Cuestionario_ENAHO_02.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/12_Relaciones_Logicas_para_el_Cuestionario_ENAHO_04.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\12_Relaciones_Logicas_para_el_Cuestionario_ENAHO_04.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/14_Cuestionario_Enaho01A.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\14_Cuestionario_Enaho01A.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/13_Cuestionario_Enaho01.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\13_Cuestionario_Enaho01.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/15_Cuestionario_Enaho01B.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\15_Cuestionario_Enaho01B.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/16_Cuestionario_Enaho02.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\16_Cuestionario_Enaho02.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/DocumentosZIP/2025-66/17_Cuestionario_Enaho04.zip",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\DocumentosZIP\\17_Cuestionario_Enaho04.zip",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "http://www.inei.gob.pe/media/DocumentosPublicos/InformeComunidades.pdf",
+      "outputPath": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\descargas\\documentos\\PDF\\InformeComunidades.pdf",
+      "error": "connect ETIMEDOUT 200.123.3.32:80"
+    }
+  ]
+}

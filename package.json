@@ -1,0 +1,18 @@
+{
+  "name": "inei-explorador",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Herramienta local y cloud-ready para explorar datos publicos INEI.",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev-local.mjs",
+    "web:dev": "npm --workspace apps/web run dev",
+    "web:build": "npm --workspace apps/web run build",
+    "web:start": "npm --workspace apps/web run start",
+    "api:dev": ".venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000 --app-dir apps/api",
+    "api:check": ".venv\\Scripts\\python.exe -m compileall apps/api/app",
+    "setup:api": "python -m venv .venv && .venv\\Scripts\\python.exe -m pip install -r apps/api/requirements.txt"
+  }
+}

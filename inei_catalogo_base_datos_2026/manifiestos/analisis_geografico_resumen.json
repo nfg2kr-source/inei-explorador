@@ -1,0 +1,19 @@
+{
+  "modules": 529,
+  "studies": 51,
+  "modules_by_classification": {
+    "mapa_bueno": 417,
+    "mapa_limitado": 65,
+    "no_mapa_directo": 47
+  },
+  "studies_by_classification": {
+    "mapa_bueno": 47,
+    "mapa_limitado": 3,
+    "no_mapa_directo": 1
+  },
+  "outputs": {
+    "modules": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\manifiestos\\analisis_geografico_modulos.json",
+    "studies": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\manifiestos\\analisis_geografico_estudios.json",
+    "studies_csv": "F:\\ultback\\Rec3\\Inei\\inei_catalogo_base_datos_2026\\manifiestos\\analisis_geografico_estudios.csv"
+  }
+}
