@@ -431,3 +431,16 @@ Archivos y rutas afectadas:
 - `BITACORA.md`
 
 Decision tecnica: dejar la llave en la configuracion SSH global del usuario para que Codex Desktop y otras herramientas puedan consultar el remoto GitHub sin depender de `core.sshCommand` local del repositorio.
+
+### 23. Ajuste de remoto para Cloud Task
+
+Se ajusto la configuracion del remoto Git para reducir fallos al calcular diferencias contra GitHub desde Codex Desktop.
+
+Como se logro: se cambio la URL de lectura/fetch de `origin` a HTTPS publico (`https://github.com/nfg2kr-source/inei-explorador.git`) y se mantuvo la URL de escritura/push por SSH (`git@github.com:nfg2kr-source/inei-explorador.git`). Luego se verifico que `git fetch --prune origin`, `git diff origin/main...HEAD` y `git ls-remote --heads origin main` funcionan correctamente.
+
+Archivos y rutas afectadas:
+
+- `.git/config`
+- `BITACORA.md`
+
+Decision tecnica: usar HTTPS para fetch porque el repositorio es publico y el calculo de diff remoto no necesita autenticacion; mantener SSH para push porque la llave dedicada ya esta autorizada en GitHub.
