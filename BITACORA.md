@@ -385,3 +385,16 @@ Archivos y rutas afectadas:
 - `BITACORA.md`
 
 Decision tecnica: usar una llave SSH especifica para este proyecto y mantener fuera de Git los artefactos temporales del navegador automatizado.
+
+### 20. Prueba de SSH y configuracion de remoto GitHub
+
+Se verifico que la llave SSH del proyecto autentica correctamente contra GitHub.
+
+Como se logro: se ejecuto una prueba SSH con la llave `id_ed25519_codex_inei`, y GitHub respondio con autenticacion exitosa para la cuenta `nfg2kr-source`. Luego se configuro `origin` como `git@github.com:nfg2kr-source/inei-explorador.git` y se dejo `core.sshCommand` apuntando a la llave dedicada para que futuros `git push` usen esa identidad.
+
+Archivos y rutas afectadas:
+
+- `.git/config`
+- `BITACORA.md`
+
+Decision tecnica: el repositorio local queda listo para publicar por SSH en cuanto exista el repositorio remoto vacio `nfg2kr-source/inei-explorador`. La prueba `git ls-remote` todavia devuelve `Repository not found`, lo que indica que el remoto no existe o no es accesible.
