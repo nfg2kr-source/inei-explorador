@@ -398,3 +398,21 @@ Archivos y rutas afectadas:
 - `BITACORA.md`
 
 Decision tecnica: el repositorio local queda listo para publicar por SSH en cuanto exista el repositorio remoto vacio `nfg2kr-source/inei-explorador`. La prueba `git ls-remote` todavia devuelve `Repository not found`, lo que indica que el remoto no existe o no es accesible.
+
+### 21. Publicacion inicial en GitHub
+
+Se publico el repositorio del proyecto en GitHub.
+
+Como se logro: se uso la sesion abierta en el navegador integrado para crear el repositorio publico vacio `nfg2kr-source/inei-explorador`. Luego se ejecuto `git push -u origin main` desde el repositorio local usando la llave SSH dedicada ya configurada.
+
+Repositorio publicado:
+
+- `https://github.com/nfg2kr-source/inei-explorador`
+
+Archivos y rutas afectadas:
+
+- repositorio remoto `nfg2kr-source/inei-explorador`
+- rama local y remota `main`
+- `BITACORA.md`
+
+Decision tecnica: publicar la rama `main` directamente porque era el commit inicial del proyecto y el repositorio remoto estaba vacio. Se mantuvieron fuera del repo las descargas completas, dependencias locales, logs y artefactos temporales.
